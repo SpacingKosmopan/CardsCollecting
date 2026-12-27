@@ -1,8 +1,12 @@
 components {
   id: "game_controller"
   component: "/assets/scripts/game_controller.script"
+}
+components {
+  id: "game"
+  component: "/assets/gui/game.gui"
   position {
-    x: -1.0548183
-    y: 0.3240916
+    x: -0.3176744
+    y: 0.8075144
   }
 }

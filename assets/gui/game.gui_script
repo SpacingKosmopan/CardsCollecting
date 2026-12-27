@@ -1,0 +1,56 @@
+local card_generator = require "assets.modules.card_generator"
+
+function init(self)
+	-- Pobieramy rozmiar okna gry
+	local width = gui.get_width()
+	local height = gui.get_height()
+
+	-- Tworzymy przycisk | self to obiekt, button to nazwa i pole
+	self.button = gui.new_box_node( -- pole o nazwie "button" | prostokąt
+		vmath.vector3(width / 2, height / 2, 0), -- pos
+		vmath.vector3(240, 70, 0) -- size
+	)
+
+	gui.set_color(
+		self.button, -- ref do node
+		vmath.vector4(0.15, 0.3, 0.6, 1) -- kolor rgba
+	)
+
+	-- Tekst na przycisku
+	self.button_text = gui.new_text_node(
+		vmath.vector3(width / 2, height / 2, 0), -- pos
+		"DRAW CARD" -- text: string
+	)
+
+	-- Miejsce na wynik losowania
+	self.result_text = gui.new_text_node(
+		vmath.vector3(width / 2, height / 2 + 100, 0), -- pos
+		"Click to draw a card" -- text: string
+	)
+
+	gui.set_color(
+		self.result_text,
+		vmath.vector4(0, 0, 0, 1)
+	)
+
+	-- Przejmujemy obsługę wejścia
+	msg.post(".", "acquire_input_focus")
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash("touch") and action.pressed then
+		if gui.pick_node(self.button, action.x, action.y) then
+		-- sprawdza, czy wskazana pozycja znajduje się wewnątrz danego węzła GUI
+			local card, err = card_generator.generate_random_card()
+
+			if card then
+				gui.set_text(
+					self.result_text,
+					card.name .. "\n" .. card.rarity
+				)
+			else
+				gui.set_text(self.result_text, err)
+			end
+		end
+	end
+end

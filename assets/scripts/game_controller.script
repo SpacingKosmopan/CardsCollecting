@@ -1,28 +1,9 @@
 local card_database = require "assets.modules.card_database"
 local rarity = require "assets.modules.rarity"
-
+local card_generator = require "assets.modules.card_generator"
 
 function init(self)
 
 	print("GAME INITIALIZED")
-
-	for id, card in pairs(card_database.cards) do
-		print(
-			card.name ..
-			" | " ..
-			card.rarity
-		)
-	end
-
-	print("Available rarities:")
-
-	for name, data in pairs(rarity.levels) do
-		print(
-			name ..
-			" | " ..
-			data.chance ..
-			"%"
-		)
-	end
-
+	
 end
