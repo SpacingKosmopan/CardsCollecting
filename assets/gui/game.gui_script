@@ -1,4 +1,6 @@
 local card_generator = require "assets.modules.card_generator"
+local player_data = require "assets.data.player_data"
+local save_system = require "assets.modules.save_system"
 
 function init(self)
 	-- Pobieramy rozmiar okna gry
@@ -35,6 +37,17 @@ function init(self)
 
 	-- Przejmujemy obsługę wejścia
 	msg.post(".", "acquire_input_focus")
+
+	-- -- --
+	generate_save_buttons(self)
+
+	self.collection_text = gui.new_text_node(
+		vmath.vector3(50, height / 2 - 150, 0),
+		"YOUR COLLECTION:"
+	)
+	gui.set_color(self.collection_text, vmath.vector4(0, 0, 0, 1))
+	gui.set_pivot(self.collection_text, gui.PIVOT_W) -- allign left (west)
+	gui.set_pivot(self.collection_text, gui.PIVOT_N) -- allign up (north)
 end
 
 function on_input(self, action_id, action)
@@ -48,9 +61,111 @@ function on_input(self, action_id, action)
 					self.result_text,
 					card.name .. "\n" .. card.rarity
 				)
+
+				player_data.add_card(card.id, 1)
 			else
 				gui.set_text(self.result_text, err)
 			end
 		end
+		
+		-- save buttons --
+		
+		if gui.pick_node(self.save_button, action.x, action.y) then
+			handle_save_button(self)
+		end
+		if gui.pick_node(self.load_button, action.x, action.y) then
+			handle_load_button(self)
+		end
 	end
+end
+
+function generate_save_buttons(self)
+	local width = gui.get_width()
+	local height = gui.get_height()
+
+	local save_button_pos = vmath.vector3(150, height - 100, 0)
+
+	-- save button
+	
+	self.save_button = gui.new_box_node(
+		save_button_pos,
+		vmath.vector3(240, 70, 0)
+	)
+
+	gui.set_color(
+		self.save_button,
+		vmath.vector4(0.15, 0.3, 0.6, 1)
+	)
+
+	self.save_button_text = gui.new_text_node(
+		save_button_pos,
+		"SAVE"
+	)
+
+	-- load button
+
+	self.load_button = gui.new_box_node(
+		save_button_pos - vmath.vector3(0, 80, 0),
+		vmath.vector3(240, 70, 0)
+	)
+
+	gui.set_color(
+		self.load_button,
+		vmath.vector4(0.15, 0.3, 0.6, 1)
+	)
+
+	self.load_button_text = gui.new_text_node(
+		save_button_pos - vmath.vector3(0, 80, 0),
+		"LOAD"
+	)
+end
+
+function handle_save_button(self)
+	print("Performing save...", get_elements_amount_in_table(player_data.data.cards))
+
+	local success = save_system.save(player_data.data)
+
+	if success then
+		gui.set_text(self.result_text, "Game saved!")
+	else
+		gui.set_text(self.result_text, "Save failed!")
+	end
+end
+
+function handle_load_button(self)
+	print("Performing load...")
+
+	local data = save_system.load()
+
+	if not data or next(data) == nil then -- next() zwraca nil jeżeli tablica jest pusta
+		gui.set_text(self.result_text, "Load failed!")
+	else
+		player_data.data = data
+		print(get_elements_amount_in_table(player_data.data.cards))
+		gui.set_text(self.result_text, "Game loaded!")
+	end
+end
+
+-- HELPERS --
+function get_elements_amount_in_table(table)
+	local count = 0
+
+	for _ in pairs(table) do
+		count = count + 1
+	end
+
+	return count
+end
+
+-- LIFE CYCLE --
+function update(self, dt) -- dt - czas od upłynięcia poprzedniej klatki
+	local cards_text = "YOUR COLLECTION:\n"
+
+	for card_id, card in pairs(player_data.data.cards) do
+		cards_text = cards_text .. card_id
+		.. " x" .. card.quantity
+		.. "\n"
+	end
+
+	gui.set_text(self.collection_text, cards_text)
 end
