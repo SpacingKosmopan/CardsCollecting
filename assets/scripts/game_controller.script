@@ -1,9 +1,14 @@
 local card_database = require "assets.modules.card_database"
 local rarity = require "assets.modules.rarity"
 local card_generator = require "assets.modules.card_generator"
+local save_system = require "assets.modules.save_system"
 
 function init(self)
 
 	print("GAME INITIALIZED")
+
+	save_system.save({message="This is working"})
+
+	local data = save_system.load()
 	
 end
