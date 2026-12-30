@@ -1,0 +1,7 @@
+images {
+  image: "/assets/images/shadow glow smaller.png"
+}
+images {
+  image: "/assets/images/background pattern gradient glow small.png"
+}
+extrude_borders: 2

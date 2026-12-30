@@ -3,5 +3,152 @@ fonts {
   name: "default"
   font: "/builtins/fonts/default.font"
 }
+textures {
+  name: "gui"
+  texture: "/assets/atlasses/gui.atlas"
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "drawn_card_container"
+  layer: "overlay"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+nodes {
+  size {
+    x: 300.0
+    y: 450.0
+  }
+  color {
+    x: 0.06666667
+    y: 0.13333334
+    z: 0.2
+  }
+  type: TYPE_BOX
+  id: "drawn_card_background"
+  parent: "drawn_card_container"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: -100.0
+  }
+  scale {
+    x: 1.1905
+    y: 1.1905
+  }
+  color {
+    x: 0.9019608
+    y: 0.9019608
+    z: 0.3019608
+  }
+  type: TYPE_BOX
+  texture: "gui/background pattern gradient glow small"
+  id: "card_glow_shadow"
+  parent: "drawn_card_container"
+  inherit_alpha: true
+  alpha: 0.59
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    y: 300.0
+  }
+  scale {
+    x: 5.0
+    y: 5.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "NEW CARD!"
+  font: "default"
+  id: "drawn_card_title"
+  parent: "drawn_card_container"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -300.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Click here to close"
+  font: "default"
+  id: "drawn_card_close_text"
+  parent: "drawn_card_container"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: 150.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "NEW CARD!"
+  font: "default"
+  id: "drawn_card_name"
+  parent: "drawn_card_container"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    y: -300.0
+  }
+  scale {
+    x: 1.997428
+    y: 1.491295
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_BOX
+  id: "close_drawn_card_hitbox"
+  parent: "drawn_card_container"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+  visible: false
+}
+layers {
+  name: "overlay"
+}
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
